@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cyber Safety for Everyone</title>
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#16302b;--mute:#52706a;--line:#d3e0dd;--acc:#0b7a6b;--accs:#dcf1ec;--warn:#b4541a;--warns:#fbe9dc;--ok:#1d7a3a;--oks:#dff3e5;--bad:#b3261e;--bads:#fbe3e1;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1b19;--card:#162825;--ink:#e6f2ef;--mute:#9bb8b1;--line:#2a4440;--acc:#4fd1bb;--accs:#17403a;--warn:#f0a066;--warns:#3a2a1c;--ok:#6fdc90;--oks:#17361f;--bad:#ff8a80;--bads:#3d1d1a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Atkinson Hyperlegible","Segoe UI",Verdana,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.25;margin:0 0 10px}
+h1{font-size:2rem}h2{font-size:1.5rem}h3{font-size:1.2rem}
+p{margin:0 0 12px;max-width:62ch}
+.mute{color:var(--mute)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:14px 0 6px}
+.bar i{display:block;height:100%;background:var(--acc);transition:width .4s}
+.mods{display:grid;gap:12px;margin-top:20px}
+.mod{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:inherit;font:inherit;cursor:pointer}
+.mod:hover{border-color:var(--acc)}
+.mod b{display:block;font-size:1.05rem}
+.badge{flex:none;width:44px;height:44px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-weight:700;font-size:1.2rem}
+.done .badge{background:var(--ok);color:#fff}
+button{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;font-weight:600}
+@media (prefers-color-scheme:dark){.btn{color:#0e1b19}}
+.btn.alt{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.lesson{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
+.tip{background:var(--accs);border-radius:10px;padding:10px 14px;margin:6px 0 0}
+.story{background:var(--warns);border-radius:10px;padding:10px 14px;margin:6px 0 12px}
+.sec{margin:26px 0 10px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.chk input{width:22px;height:22px;margin-top:3px;accent-color:var(--acc);flex:none}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--acc)}
+.opt.right{background:var(--oks);border-color:var(--ok)}
+.opt.wrong{background:var(--bads);border-color:var(--bad)}
+.why{margin-top:8px;color:var(--mute)}
+.result{text-align:center;padding:20px;background:var(--oks);border-radius:12px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.sm{padding:4px 12px;font-size:.9rem;margin-bottom:8px}
+.trk{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0}
+.trk i{flex:1;height:3px;background:var(--line);max-width:50px}
+.nd{padding:6px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:.9rem;transition:.3s}
+.nd.on{background:var(--acc);color:#fff;transform:scale(1.1)}
+.scr{min-height:150px;max-height:340px;overflow:auto;background:var(--bg);border:2px solid var(--line);border-radius:18px;padding:10px 12px;margin:10px 0}
+.b{max-width:85%;padding:8px 12px;border-radius:14px;margin:8px 0;animation:pop .35s}
+.b.bad{background:var(--bads);border-bottom-left-radius:4px}
+.b.you{background:var(--accs);margin-left:auto;border-bottom-right-radius:4px}
+.b.note{background:var(--warns);max-width:100%;text-align:center}
+.ctl{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.b{animation:none}.nd{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var M=[
+{t:"Cyberspace and Cyber Security Basics",s:"What the internet is and why we must protect ourselves",
+L:[
+["What is cyberspace?","Cyberspace is the “place” where we do things online: chatting on WhatsApp, watching videos, paying bills, studying. You cannot touch it, but it is real. Your phone, laptop, apps, websites and the cables and towers that connect them all make up cyberspace.","Think of it as a big city made of computers. Just like a real city, it has good people, shops and schools, and also thieves."],
+["How does the internet work?","The internet is a huge network of connected computers. When you open a website, your device sends a request, like posting a letter. A server (a powerful computer) sends the page back. Companies called Internet Service Providers (ISPs), like Jio or Airtel, give you the road to travel on. The World Wide Web (www) is just the collection of websites we visit using the internet.","The internet and the web are not the same. The internet is the road. The web is the shops on the road."],
+["Who controls the internet?","No single person owns the internet. Many organisations and governments share the work of running it. Countries also make their own laws for what is allowed online. This is called regulation of cyberspace. In India the main law is the IT Act, 2000."],
+["What is cyber security?","Cyber security means protecting your devices, data and money from online harm. It stands on three pillars: People (you and your habits), Process (rules to follow) and Technology (tools like antivirus). Goals: keep your information secret, keep it correct and keep it available when you need it.","Most attacks succeed because a person was tricked, not because of clever hacking. So you are the strongest defence."],
+["Why is it getting harder?","More people and devices are online every day, and criminals keep inventing new tricks. Many users do not know the risks. Criminals can also hide in other countries, which makes catching them harder."]],
+P:["Write down every device you use that connects to the internet (phone, TV, smartwatch, laptop).","List 3 things you do online that would hurt if a stranger saw or stole them.","Explain to one family member, in one sentence, what cyber security means."],
+Q:[["Which of these is part of cyberspace?",["Your WhatsApp account","A printed book","A wooden table"],0,"Anything we do through connected devices lives in cyberspace."],
+["Who is the strongest defence against most cyber attacks?",["Only expensive software","You, with careful habits","Nobody can defend"],1,"Most attacks trick people, so careful people stop most attacks."],
+["What is an ISP?",["A company that gives you internet access","A type of virus","A social media app"],0,"Jio and Airtel are examples of ISPs."]]},
+
+{t:"Cyber Crime and Cyber Law",s:"Common online crimes, how to report them and the law that protects you",
+L:[
+["What is cyber crime?","Cyber crime is any crime that uses a computer, phone or the internet. Either the device is the target (someone breaks into your phone) or the tool (someone uses the internet to cheat you). Common kinds: online money fraud, fake calls and messages, stealing accounts, harassment of women and children, and spreading viruses."],
+["Phishing and social engineering","Social engineering means tricking a person instead of breaking a machine. Phishing is when a criminal sends a fake email, SMS or link that looks real (a fake bank message, a fake delivery link, a fake job offer) to make you share passwords, OTPs or card details.","A bank never asks for your OTP, PIN or password. Never. If a message makes you panic or promises easy money, stop and think."],
+["Malware and ransomware","Malware is harmful software. A virus spreads and damages files. Spyware secretly watches you. Ransomware locks your files and demands money to open them. Most arrive through unknown links, pirated apps or email attachments.","Keep a backup of your important files. Then ransomware cannot hold you to ransom."],
+["Zero-day and zero-click attacks","A zero-day attack uses a weakness that even the software maker does not know about yet, so there is no fix yet. A zero-click attack infects a device without you tapping anything. These are rare and mostly aimed at important people, but the best protection is the same: update your phone and apps quickly."],
+["How criminals work","Cyber criminals copy trusted names (bank, courier, police, company), create fear or greed, hurry you, and ask you to pay or share a code. Learning this pattern helps you spot almost any scam."],
+["How to report a cyber crime","Call the national cyber crime helpline 1930 quickly, especially for money fraud, because fast reporting gives a better chance to freeze the money. You can also file a complaint at the official portal cybercrime.gov.in or visit a Cyber Crime Police Station. Keep screenshots, phone numbers, transaction IDs and links as proof. Do not delete the messages."],
+["The law: IT Act, 2000","The Information Technology Act, 2000 (with later amendments) is India’s main cyber law. It defines cyber offences such as hacking, identity theft, cheating online and publishing obscene material, and gives punishments. Many online offences are also covered by other criminal laws. Several government organisations deal with cyber crime and security in India, for example CERT-In."]],
+P:["Practice: write a checklist of what you will keep ready (screenshots, transaction ID, number, date) before reporting a fraud.","Look at the last 3 suspicious SMS or emails you received. Which tricks (fear, greed, hurry) did they use?","Save 1930 in your phone as “Cyber Crime Helpline”.","Learn how to use “Report phishing” or “Report spam” in your email app."],
+Q:[["Someone calls as a “bank officer” and asks for your OTP. What do you do?",["Share it, they are from the bank","Hang up. Banks never ask for OTP","Share only half of it"],1,"OTP is a secret for you only. No real bank employee needs it."],
+["You lost money in a UPI fraud. What is the best first step?",["Wait a week","Call 1930 immediately","Post about it and wait"],1,"Speed matters. Early reporting helps to block the money."],
+["Ransomware does what?",["Speeds up your phone","Locks files and asks for money","Deletes only photos"],1,"A backup is your best protection."]]},
+
+{t:"Social Media: Fun and Safety",s:"Use WhatsApp, Instagram, Facebook and more without getting hurt",
+L:[
+["What is social media?","Social media are websites and apps where people share posts, photos, videos and messages: Facebook, Instagram, WhatsApp, YouTube, X and more. Words like hashtag (a label that groups posts) and viral (spreading very fast) belong here. Businesses also use social media to advertise, which is called social media marketing."],
+["The good and the risky","Good: staying in touch, learning, finding work. Risky: fake profiles, stalking, bullying, scams, fake news, and leaking private details. Remember that whatever you post can be copied, saved and shared forever, even if you delete it."],
+["Privacy settings","Privacy settings decide who can see your posts, photos, phone number and location. Good start: make your account private, hide your phone number, switch off live location sharing, and allow only people you know to message you.","Do not accept friend requests from strangers. A pretty profile photo does not prove a real person."],
+["Report and block","Every platform lets you report a post, photo or account that is abusive, fake or harmful. Tap the three dots on the post, choose Report, and pick the reason. You can also Block the person. For serious threats, blackmail or morphed photos, report to 1930 or cybercrime.gov.in too. Also take screenshots first."],
+["The law and good manners","Posting abusive, obscene or false material, or threatening someone, can be a crime. Think before you post or forward. Check if news is true before you forward it. If it makes you very angry or very excited, check it twice."]],
+P:["Open your Instagram or Facebook settings. Set your account to Private.","Check who can see your phone number and profile photo. Change it to “Friends” or “Only me”.","Find where the Report option is on one post (do not report a real one for practice, just find it).","Remove any post that shows your home address, school or college ID, or travel plans."],
+Q:[["A stranger sends a friend request with a lovely photo. Best action?",["Accept, more friends is good","Ignore or block","Send them your number"],1,"Fake profiles are common. Accept only people you know."],
+["Which setting protects your privacy best?",["Public account","Private account with limited sharing","Sharing live location"],1,"Less public information means less risk."],
+["You get a shocking forwarded message. What first?",["Forward to all","Check if it is true","Delete your account"],1,"Fake news spreads when people forward without checking."]]},
+
+{t:"Online Shopping and Digital Payments",s:"Pay by UPI, cards and wallets without losing money",
+L:[
+["What is e-commerce?","E-commerce means buying and selling through the internet, like Amazon, Flipkart or a local shop’s website. The main parts are the website or app, the payment system, the delivery system and customer support. Threats include fake shopping sites, fake offers and stolen card details.","Safe shopping: use known sites, look for https and the lock sign, and be careful with deals that look too good."],
+["Ways to pay digitally","Bank cards (debit and credit), UPI (pay with your phone using apps like PhonePe or Google Pay), e-wallets (money stored in an app), USSD (*99# works even without internet) and Aadhaar enabled payments (using fingerprint at a micro-ATM). Stakeholders include you, the bank, the payment app and the shop."],
+["Common payment frauds","1) “Receive money” trick: the fraudster sends a collect request, you approve, and money leaves your account. 2) Fake customer care numbers found on search results. 3) QR code scam: you scan a QR to receive money but actually pay. 4) Screen-sharing apps that let a fraudster see your screen. 5) Fake KYC calls.","Golden rule: you enter your UPI PIN only to SEND money. You never enter a PIN to receive money."],
+["How to stay safe","Use a strong PIN and never share it. Turn on app lock. Use only the official bank app and website. Check the name of the receiver before paying. Keep a payment limit. Never install apps that someone asks you to. Check your bank SMS alerts."],
+["Rules that protect you","The Reserve Bank of India (RBI) has rules to protect customers in unauthorised transactions. If you report a fraud to your bank quickly (within a few days), your loss can be limited or even zero. Digital payments in India are also governed by the Payment and Settlement Systems Act, 2007. Always inform your bank first, then report at 1930."]],
+P:["Open your UPI app. Turn on app lock or a screen lock.","Check your daily transaction limit and set it to a number you are comfortable with.","Write down your bank’s real customer care number from the official website or the back of your card.","Make a checklist for safe net banking: official website only, no public Wi-Fi, log out after use."],
+Q:[["When do you enter your UPI PIN?",["To receive money","Only to send money","To check offers"],1,"If anyone asks you to enter a PIN to receive money, it is a fraud."],
+["You need customer care of a company. Where to get the number?",["First search result","The official website or app","A stranger’s message"],1,"Fraudsters put fake numbers in search results."],
+["Which is NOT safe?",["Checking SMS alerts","Installing a screen-sharing app on a stranger’s request","Using the official bank app"],1,"Screen sharing lets the fraudster see your PIN and OTP."]]},
+
+{t:"Securing Your Phone and Computer",s:"Simple tools and habits that keep your devices safe",
+L:[
+["Why device security?","Your phone and laptop hold photos, chats, bank apps and documents. If they are lost or hacked, all of that is at risk. A few simple settings give very strong protection."],
+["Strong passwords","Use long passwords (12 or more characters) made of a phrase, such as three random words with a number. Never reuse the same password everywhere. Use a different password for email and banking. Turn on Two Factor Authentication (2FA): after your password, a one-time code or approval is needed, so a stolen password alone is not enough.","On a computer there are three levels: BIOS password, Administrator account and a Standard user account for daily use."],
+["Updates and backups","Software updates fix security holes (this is called patch management). Turn on automatic updates. Also keep a backup of photos and documents on a drive or cloud, so you do not lose everything."],
+["Apps and downloads","Download apps only from the Play Store or App Store, or the official website. Avoid pirated software. Check permissions: a torch app does not need your contacts or microphone. Remove apps you do not use."],
+["Antivirus and firewall","Antivirus finds and removes harmful software. A firewall is like a guard at the gate that blocks unwanted connections. Both should be on, and updated. Windows has a built-in one."],
+["Wi-Fi safety","Change your home Wi-Fi’s default password and use WPA2 or WPA3 security. Avoid doing banking on free public Wi-Fi. Turn off auto-connect to open networks."]],
+P:["Turn on two factor authentication for your email and one more account.","Check for pending updates on your phone and install them.","Open app permissions on your phone. Remove camera, mic or location access from apps that do not need it.","Check that antivirus and firewall are on in your computer.","Check your Wi-Fi router: is the password changed from the default?"],
+Q:[["What does 2FA add?",["A second proof after your password","A faster internet","A bigger screen"],0,"Even if your password leaks, the attacker still needs the second step."],
+["Where should you download apps from?",["Any link on WhatsApp","Official stores","Any free website"],1,"Official stores check apps for safety."],
+["Why install updates?",["They fix security holes","They delete your data","They only change colours"],0,"Criminals love old software with known holes."]]}
+];
+var SIM=[
+{track:1,t:"Watch: a website’s journey",F:[[0,"note","You type a website name and tap Go on your 📱 phone."],[1,"note","Your ISP, like Jio or Airtel, passes the request onto the internet."],[2,"note","A server computer finds the page and sends it back."],[1,"note","The page travels back through your ISP."],[0,"note","The page appears on your screen, in under a second."]],Q:["Which one is the road that carries your request?",["The internet","A password","An antivirus"],0,"The internet is the road. Websites, the web, are the shops on it."]},
+{t:"Watch: the fake bank call",F:[[-1,"bad","Hello, this is your bank. Your account will be blocked in 1 hour!"],[-1,"you","Oh no! What do I do?"],[-1,"bad","Don’t worry. Just read me the OTP that came on your phone."],[-1,"note","Warning signs: panic, hurry, and a request for an OTP. Real banks never ask for it."]],Q:["The caller wants your OTP. What do you do?",["Read it out quickly","Hang up and call the bank’s official number","Ask a friend to share it"],1,"Hang up. Call the number on your card or the bank’s official website, and call 1930 if you already shared anything."]},
+{t:"Watch: the friendly stranger",F:[[-1,"bad","Hi dear 😊 I loved your profile. Let’s be close friends!"],[-1,"you","Hello, do I know you?"],[-1,"bad","I am a doctor working abroad. Please send your photo and phone number."],[-1,"bad","I am sending you a gift. Pay ₹5000 customs fee first."],[-1,"note","Warning signs: a stranger, a too-good story, and a request for money."]],Q:["What is the best reaction?",["Pay a small amount to be safe","Block and report the profile","Send more photos"],1,"Block, report, and keep screenshots. Never pay a stranger."]},
+{t:"Watch: the receive-money trick",F:[[-1,"bad","Hello, I want to buy your old phone. I will pay ₹8000."],[-1,"you","Great, thank you!"],[-1,"bad","I sent you a request. Approve it and enter your UPI PIN to receive the money."],[-1,"note","Look closely: a request that needs your PIN takes money out of your account. It does not bring money in."]],Q:["What should you do?",["Enter the PIN to get the money","Decline the request and stop talking to the buyer","Enter the PIN just once"],1,"You never enter a PIN to receive money. Decline, and report if it feels like a fraud."]},
+{t:"Watch: the free Wi-Fi trap",F:[[-1,"note","You are in a café. A free network appears: Free_Cafe_WiFi, with no password."],[-1,"bad","Page says: Install our Speed Booster app to connect."],[-1,"bad","App asks: Allow access to your messages, contacts and microphone?"],[-1,"note","Warning signs: an unknown network, an app you did not look for, and permissions that make no sense."]],Q:["What is the safest choice?",["Install and allow everything","Skip it, use your mobile data, install nothing","Allow only the microphone"],1,"Public Wi-Fi can be fake. Never install apps from a login page, and keep banking for your own mobile data."]}
+];
+var S={d:{},c:{}},app=document.getElementById("app");
+try{var x=localStorage.getItem("cyberCourse");if(x)S=JSON.parse(x)}catch(e){}
+function save(){try{localStorage.setItem("cyberCourse",JSON.stringify(S))}catch(e){}}
+function esc(s){return s}
+function home(){stopAll();
+ var n=0;for(var i=0;i<M.length;i++)if(S.d[i])n++;
+ var h='<h1>Cyber Safety for Everyone</h1><p class="mute">A friendly course for beginners. No technical background needed. It follows the 5 undergraduate modules of the UGC Cyber Security syllabus.</p>'
+ +'<div class="bar"><i style="width:'+(n/M.length*100)+'%"></i></div><p class="mute">'+n+' of '+M.length+' modules completed</p><div class="mods">';
+ M.forEach(function(m,i){h+='<button class="mod'+(S.d[i]?' done':'')+'" onclick="openMod('+i+')"><span class="badge">'+(S.d[i]?'✓':i+1)+'</span><span><b>'+m.t+'</b><span class="mute">'+m.s+'</span></span></button>'});
+ h+='</div>';if(n==M.length)h+='<div class="result" style="margin-top:20px"><h2>Well done!</h2><p style="margin:0 auto">You finished the whole course. Now help one friend or family member stay safe too.</p></div>';
+ h+='<p class="mute" style="margin-top:24px">Emergency: for online money fraud call 1930 or visit cybercrime.gov.in</p>';
+ app.innerHTML=h;window.scrollTo(0,0)}
+function openMod(i){stopAll();
+ var m=M[i],h='<div class="top"><button class="btn alt" onclick="home()">Back</button><span class="mute">Module '+(i+1)+' of 5</span></div>'+hero(i)+'<h2>'+m.t+'</h2>';
+ m.L.forEach(function(l,j){h+='<div class="lesson"><h3>'+l[0]+'</h3><button class="btn alt sm" onclick="say('+i+','+j+',this)">🔊 Listen</button><p>'+l[1]+'</p>'+(l[2]?'<div class="tip">'+l[2]+'</div>':'')+'</div>'});
+ h+='<h2 class="sec">Watch and learn</h2><div id="sim" class="lesson"></div><h2 class="sec">Try it yourself</h2><p class="mute">Do these on your own phone or computer and tick them off.</p><div class="lesson">';
+ m.P.forEach(function(p,j){var k=i+"-"+j;h+='<label class="chk"><input type="checkbox" '+(S.c[k]?'checked':'')+' onchange="S.c[\''+k+'\']=this.checked;save()"><span>'+p+'</span></label>'});
+ h+='</div><h2 class="sec">Quick quiz</h2><div id="quiz"></div><div class="nav"><button class="btn alt" onclick="home()">Back to modules</button><button class="btn" id="fin" onclick="finish('+i+')" disabled>Mark module complete</button></div>';
+ app.innerHTML=h;window.scrollTo(0,0);quiz(i);simInit(i)}
+var sc=0,ans=0;
+function quiz(i){
+ sc=0;ans=0;var q=M[i].Q,box=document.getElementById("quiz"),h="";
+ q.forEach(function(Z,j){h+='<div class="q" id="q'+j+'"><p><b>'+(j+1)+'. '+Z[0]+'</b></p>';Z[1].forEach(function(o,k){h+='<button class="opt" onclick="pick('+i+','+j+','+k+')">'+o+'</button>'});h+='<div class="why"></div></div>'});
+ h+='<div id="res"></div>';box.innerHTML=h}
+function pick(i,j,k){
+ var Z=M[i].Q[j],b=document.getElementById("q"+j),o=b.querySelectorAll(".opt");
+ if(b.dataset.done)return;b.dataset.done=1;ans++;
+ o.forEach(function(e,n){e.disabled=true;if(n==Z[2])e.classList.add("right")});
+ if(k==Z[2])sc++;else o[k].classList.add("wrong");
+ b.querySelector(".why").textContent=(k==Z[2]?"Correct. ":"Not quite. ")+Z[3];
+ if(ans==M[i].Q.length){document.getElementById("res").innerHTML='<div class="result"><b>You scored '+sc+' out of '+ans+'.</b><p style="margin:6px auto 0">'+(sc==ans?"Perfect!":"Good effort. Re-read the lessons if you like, then mark the module complete.")+'</p></div>';document.getElementById("fin").disabled=false}}
+function finish(i){S.d[i]=true;save();home()}
+var SP=window.speechSynthesis,T=null,SR={i:0,k:0,on:0};
+function stopAll(){clearTimeout(T);SR.on=0;if(SP)SP.cancel()}
+function talk(t,cb){if(!SP||!window.SpeechSynthesisUtterance){cb&&cb();return}SP.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="en-IN";u.rate=.92;u.onend=u.onerror=function(){cb&&cb()};SP.speak(u)}
+function say(i,j,b){
+ if(!SP){b.textContent="Audio not supported here";return}
+ if(b.dataset.p){stopAll();return}
+ stopAll();document.querySelectorAll(".sm").forEach(function(e){e.textContent="🔊 Listen";e.dataset.p=""});
+ b.dataset.p=1;b.textContent="⏹ Stop";var l=M[i].L[j];
+ talk(l[0]+". "+l[1]+" "+(l[2]||""),function(){b.textContent="🔊 Listen";b.dataset.p=""})}
+function hero(i){return '<svg viewBox="0 0 300 90" role="img" aria-label="Module illustration" style="width:100%;max-width:420px;display:block;margin:0 auto 14px"><rect width="300" height="90" rx="14" fill="var(--accs)"/><circle cx="60" cy="45" r="30" fill="var(--acc)" opacity=".18"><animate attributeName="r" values="28;34;28" dur="3s" repeatCount="indefinite"/></circle><text x="60" y="56" font-size="32" text-anchor="middle">'+["🌐","🕵️","📱","💳","🔒"][i]+'</text><path d="M120 28h90M120 45h70M120 62h80" stroke="var(--acc)" stroke-width="6" stroke-linecap="round" opacity=".35"/><path d="M250 20l16 6v14c0 10-7 18-16 22-9-4-16-12-16-22V26z" fill="var(--acc)"/></svg>'}
+function simInit(i){
+ var s=SIM[i];
+ document.getElementById("sim").innerHTML='<h3>'+s.t+'</h3><p class="mute">A short animated scene. Press play. Switch on Narrate to hear it read aloud.</p>'+(s.track?'<div class="trk">'+["📱 You","📡 ISP","🖥️ Server"].map(function(n,k){return '<span class="nd" id="nd'+k+'">'+n+'</span>'}).join('<i></i>')+'</div>':'')+'<div class="scr" id="scr" aria-live="polite"></div><div class="ctl"><button class="btn" id="pl" onclick="simPlay('+i+')">▶ Play</button><label class="chk" style="padding:0"><input type="checkbox" id="nar"><span>Narrate</span></label></div><div id="dec"></div>'}
+function simPlay(i){stopAll();SR.i=i;SR.k=0;SR.on=1;document.getElementById("scr").innerHTML="";document.getElementById("dec").innerHTML="";document.getElementById("pl").textContent="↻ Replay";simNext()}
+function simNext(){
+ if(!SR.on)return;var s=SIM[SR.i];
+ if(SR.k>=s.F.length){var q=s.Q,h='<div class="q" style="margin-top:12px"><p><b>'+q[0]+'</b></p>';q[1].forEach(function(o,k){h+='<button class="opt" onclick="simAns('+k+')">'+o+'</button>'});document.getElementById("dec").innerHTML=h+'<div class="why"></div></div>';return}
+ var f=s.F[SR.k++],scr=document.getElementById("scr");
+ document.querySelectorAll(".nd").forEach(function(n,k){n.classList.toggle("on",k==f[0])});
+ var d=document.createElement("div");d.className="b "+f[1];d.textContent=f[2];scr.appendChild(d);scr.scrollTop=scr.scrollHeight;
+ if(document.getElementById("nar").checked&&SP)talk(f[2],function(){if(SR.on)T=setTimeout(simNext,500)});else T=setTimeout(simNext,2800)}
+function simAns(k){
+ var q=SIM[SR.i].Q,o=document.querySelectorAll("#dec .opt");
+ o.forEach(function(e,n){e.disabled=true;if(n==q[2])e.classList.add("right")});
+ if(k!=q[2])o[k].classList.add("wrong");
+ document.querySelector("#dec .why").textContent=(k==q[2]?"Correct. ":"Not quite. ")+q[3]}
+home();
+</script>
+</body>
+</html>
